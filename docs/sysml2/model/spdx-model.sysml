@@ -55,16 +55,7 @@ package SpdxModel {
         part spdxRelationship : SpdxRelationship;
         part spdxSnippet : SpdxSnippet;
 
-        part buildMark : BuildMark;
-        part fileAssert : FileAssert;
-        part pandoc : Pandoc;
-        part reqStream : ReqStream;
-        part reviewMark : ReviewMark;
-        part sarifMark : SarifMark;
-        part sonarMark : SonarMark;
-        part sysml2Tools : SysML2Tools;
-        part versionMark : VersionMark;
-        part weasyPrint : WeasyPrint;
-        part xUnit : XUnit;
+        part systemTextJson : SystemTextJson;
+        part bclHashCode : BclHashCode;
     }
 }

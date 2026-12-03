@@ -12,4 +12,7 @@ package SpdxModel_SpdxExternalReference {
             requirementFiles = ("docs/reqstream/spdx-model/spdx-external-reference.yaml");
         }
     }
+
+    // Its Same comparer computes hash codes with HashCode.Combine (Microsoft.Bcl.HashCode on netstandard2.0).
+    dependency SpdxExternalReference to OtsDependencies::BclHashCode;
 }

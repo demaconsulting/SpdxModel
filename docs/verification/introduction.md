@@ -17,12 +17,13 @@ The following items are in scope for this document:
 - IO subsystem and unit verification
 - Transform subsystem and unit verification
 - All software unit verifications within the SpdxModel system
-- SysML2Tools OTS item verification
+- Runtime OTS item verification: System.Text.Json and Microsoft.Bcl.HashCode
+- OTS tool verification: ApiMark, BuildMark, CanvasNet, FileAssert, LintMark, Pandoc, ReqStream,
+  ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint,
+  xUnit, and YamlLint
 
 The following items are out of scope:
 
-- OTS item verification: xUnit v3, ReqStream, BuildMark, VersionMark, SarifMark, SonarMark,
-  ReviewMark, FileAssert, Pandoc, WeasyPrint
 - Test infrastructure and test helpers
 
 ## Companion Artifact Structure
@@ -33,6 +34,8 @@ The following companion artifacts are related to this verification document:
 - Software design documents are located in `docs/design/spdx-model/`
 - Production source code is located in `src/DemaConsulting.SpdxModel/`
 - Automated test suite is located in `test/DemaConsulting.SpdxModel.Tests/`
+- OTS requirements are located in `docs/reqstream/ots/` (runtime OTS) and `docs/reqstream/ots/tools/` (OTS tools)
+- OTS verification documents are located in `docs/verification/ots/` and `docs/verification/ots/tools/`
 
 ## Structural Deviation
 

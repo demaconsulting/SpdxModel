@@ -13,6 +13,8 @@ sections:
             justification: |
               Checksums must be compared by algorithm and value to support array merging and
               deduplication across SPDX documents.
+            children:
+              - SpdxModel-OTS-BclHashCode
             tests:
               - SpdxChecksum_SameComparer_SameOrDifferentValues_ReturnsCorrectEquality
               - SpdxChecksum_SameComparer_NullFirstArgument_ReturnsFalse

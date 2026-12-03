@@ -12,4 +12,7 @@ package SpdxModel_SpdxSnippet {
             requirementFiles = ("docs/reqstream/spdx-model/spdx-snippet.yaml");
         }
     }
+
+    // Its Same comparer computes hash codes with HashCode.Combine (Microsoft.Bcl.HashCode on netstandard2.0).
+    dependency SpdxSnippet to OtsDependencies::BclHashCode;
 }

@@ -38,10 +38,11 @@ sections:
           - SpdxModel-OTS-VersionMark
 
       - id: SpdxModel-Quality-AnalysisTooling
-        title: The repository shall rely on SarifMark, SonarMark, and ReviewMark to document quality results.
+        title: The repository shall rely on SonarScanner, SarifMark, SonarMark, and ReviewMark to document quality results.
         tags: [quality]
         justification: |
-          Release documentation depends on SarifMark converting CodeQL SARIF
+          Release documentation depends on SonarScanner submitting the static analysis of the
+          build to SonarCloud, SarifMark converting CodeQL SARIF
           results into a markdown report, SonarMark generating a SonarCloud
           quality report, and ReviewMark generating a review plan and review
           report from the review configuration. This grouping requirement links
@@ -52,19 +53,25 @@ sections:
           - SpdxModel-OTS-SarifMark
           - SpdxModel-OTS-SonarMark
           - SpdxModel-OTS-ReviewMark
+          - SpdxModel-OTS-SonarScanner-Analysis
 
       - id: SpdxModel-Quality-DocumentationTooling
-        title: The repository shall rely on Pandoc and WeasyPrint to convert documentation to HTML and PDF.
+        title: The repository shall rely on Pandoc, WeasyPrint, CanvasNet, and ApiMark to produce its documentation.
         tags: [quality]
         justification: |
           The documentation build pipeline depends on Pandoc converting Markdown
-          documents to HTML, and on WeasyPrint converting HTML documents to PDF.
+          documents to HTML, on CanvasNet rendering their diagrams and the README hero image,
+          and on WeasyPrint converting HTML documents to PDF. The NuGet package depends on
+          ApiMark generating its API documentation.
           This grouping requirement links those OTS requirements to the quality
           root so they participate in orphan detection without being falsely
           reported as disconnected from SpdxModel functionality.
         children:
           - SpdxModel-OTS-Pandoc
           - SpdxModel-OTS-WeasyPrint
+          - SpdxModel-OTS-CanvasNet-PandocFilter
+          - SpdxModel-OTS-CanvasNet-Render
+          - SpdxModel-OTS-ApiMark
 
       - id: SpdxModel-Quality-SoftwareStructureModeling
         title: The repository shall rely on SysML2Tools to lint and render software-structure models.
@@ -78,3 +85,20 @@ sections:
         children:
           - SpdxModel-OTS-SysML2Tools-Lint
           - SpdxModel-OTS-SysML2Tools-Render
+
+      - id: SpdxModel-Quality-Linting
+        title: The repository shall lint its YAML, Markdown, and spelling on every CI run.
+        tags: [quality]
+        justification: |
+          CI runs lint.ps1 -All, which fails the build on any YAML, Markdown, or spelling finding;
+          CI only reports problems and never repairs them. Repairing fixable formatting is a local
+          fix.ps1 step run by developers before they push. Lint outcomes keep the configuration and
+          the compliance documents trustworthy for maintainers and reviewers, not for library
+          callers. This grouping requirement links the OTS requirements of the lint and auto-fix
+          tools to the quality root so they are not reported as orphans.
+        children:
+          - SpdxModel-OTS-YamlLint-Lint
+          - SpdxModel-OTS-YamlLint-Fix
+          - SpdxModel-OTS-LintMark-Lint
+          - SpdxModel-OTS-LintMark-Fix
+          - SpdxModel-OTS-TextLint-SpellCheck

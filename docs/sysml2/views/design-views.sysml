@@ -20,4 +20,9 @@ package SpdxModelDesignViews {
     view TransformView {
         expose TransformSubsystem;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }

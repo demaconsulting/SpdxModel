@@ -1,0 +1,37 @@
+---
+# System.Text.Json OTS Software Requirements
+#
+# Requirements for the System.Text.Json package that the netstandard2.0 build of the library
+# depends on to read and write JSON. On net10.0 and later the same API ships with .NET itself.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: System.Text.Json Requirements
+        requirements:
+          - id: SpdxModel-OTS-SystemTextJson-Parse
+            title: System.Text.Json shall parse JSON text into a JsonNode document object model.
+            justification: |
+              Spdx2JsonDeserializer parses SPDX JSON with JsonNode.Parse and walks the resulting
+              JsonNode/JsonObject/JsonArray tree, and malformed input surfaces as a JsonException.
+              The netstandard2.0 build ships with a NuGet dependency on System.Text.Json, so the
+              package is a runtime OTS item for consumers of that build. The deserialization tests
+              exercise it on every target; the net481 test target (Windows only) consumes the
+              netstandard2.0 build of the library and the package.
+            tags: [ots]
+            tests:
+              - Spdx2JsonDeserializer_Deserialize_ValidSpdx22Json_ReturnsExpectedDocument
+              - Spdx2JsonDeserializer_Deserialize_ValidSpdx23Json_ReturnsExpectedDocument
+              - Spdx2JsonDeserializer_Deserialize_MalformedJson_ThrowsJsonException
+
+          - id: SpdxModel-OTS-SystemTextJson-Write
+            title: System.Text.Json shall write a JsonObject document object model as indented JSON text.
+            justification: |
+              Spdx2JsonSerializer builds a JsonObject tree and writes it with JsonSerializerOptions
+              (indented output). The serialization and round-trip tests exercise the package on every
+              target, including the net481 target that consumes the netstandard2.0 build.
+            tags: [ots]
+            tests:
+              - Spdx2JsonSerializer_Serialize_ValidInput_CorrectResults
+              - SpdxModelIO_ReadWriteSpdxJson_Spdx22Document_RoundTripProducesValidDocument
+              - SpdxModelIO_ReadWriteSpdxJson_Spdx23Document_RoundTripProducesValidDocument

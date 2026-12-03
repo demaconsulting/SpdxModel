@@ -13,6 +13,8 @@ sections:
             justification: |
               Packages must be compared by name and version to support array merging and
               deduplication across SPDX documents.
+            children:
+              - SpdxModel-OTS-BclHashCode
             tests:
               - SpdxPackage_SameComparer_ComparesCorrectly
           - id: SpdxModel-Data-Package-DeepCopy

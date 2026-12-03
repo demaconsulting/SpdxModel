@@ -1,8 +1,8 @@
-# SysML2Tools Verification
+## SysML2Tools Verification
 
 This document provides the verification evidence for the `SysML2Tools` OTS software item.
 
-## Required Functionality
+### Required Functionality
 
 DemaConsulting.SysML2Tools validates the SysML2 architecture model under `docs/sysml2/` for
 syntax and reference errors, and renders each view declared in
@@ -10,7 +10,7 @@ syntax and reference errors, and renders each view declared in
 Both behaviors run in the same CI pipeline that produces the compiled Design document, so a
 successful pipeline run is evidence that SysML2Tools executed without error.
 
-## Verification Approach
+### Verification Approach
 
 SysML2Tools is verified by two complementary layers of evidence. First, the CI pipeline runs
 `dotnet sysml2tools --validate --results artifacts/sysml2tools-self-validation.trx`, which
@@ -23,14 +23,14 @@ SpdxModel model and fails the build on any syntax or reference error. The build-
 `docs/design/generated/`. FileAssert then directly asserts that each declared view's SVG file
 exists, is not trivially small, and is well-formed XML with an `<svg>` root element
 (`SysML2Tools_SoftwareStructureViewSvg`, `SysML2Tools_SpdxModelViewSvg`,
-`SysML2Tools_IOViewSvg`, `SysML2Tools_TransformViewSvg`), before Pandoc compiles
+`SysML2Tools_IOViewSvg`, `SysML2Tools_TransformViewSvg`, `SysML2Tools_ToolchainViewSvg`), before Pandoc compiles
 `docs/design/*.md`, which embed those SVG files by filename. A CI build failure at any of these
 steps is evidence that SysML2Tools did not produce the required model validation or diagrams
 against the real model.
 
-## Test Scenarios
+### Test Scenarios
 
-### SysML2Tools_LintSelfTest
+#### SysML2Tools_LintSelfTest
 
 **Scenario**: SysML2Tools is invoked with `--validate`, which exercises `lint` against a known-good
 and a known-bad model fixture as part of its built-in self-test suite.
@@ -40,7 +40,7 @@ correctly reports an error for the invalid fixture.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Lint`.
 
-### SysML2Tools_RenderSvgSelfTest
+#### SysML2Tools_RenderSvgSelfTest
 
 **Scenario**: SysML2Tools is invoked with `--validate`, which exercises `render --format svg`
 against a known-good model fixture as part of its built-in self-test suite.
@@ -49,7 +49,7 @@ against a known-good model fixture as part of its built-in self-test suite.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
 
-### SysML2Tools_SoftwareStructureViewSvg
+#### SysML2Tools_SoftwareStructureViewSvg
 
 **Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real SpdxModel
 model, then FileAssert checks the resulting file at
@@ -60,7 +60,7 @@ XML with a root element named `svg`.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
 
-### SysML2Tools_SpdxModelViewSvg
+#### SysML2Tools_SpdxModelViewSvg
 
 **Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real SpdxModel
 model, then FileAssert checks the resulting file at `docs/design/generated/SpdxModelView.svg`.
@@ -70,7 +70,7 @@ XML with a root element named `svg`.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
 
-### SysML2Tools_IOViewSvg
+#### SysML2Tools_IOViewSvg
 
 **Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real SpdxModel
 model, then FileAssert checks the resulting file at `docs/design/generated/IOView.svg`.
@@ -80,7 +80,7 @@ XML with a root element named `svg`.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
 
-### SysML2Tools_TransformViewSvg
+#### SysML2Tools_TransformViewSvg
 
 **Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real SpdxModel
 model, then FileAssert checks the resulting file at `docs/design/generated/TransformView.svg`.
@@ -90,9 +90,19 @@ XML with a root element named `svg`.
 
 **Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
 
-## Requirements Coverage
+#### SysML2Tools_ToolchainViewSvg
+
+**Scenario**: The build-docs CI job runs `dotnet sysml2tools render` against the real SpdxModel
+model, then FileAssert checks the resulting file at `docs/design/generated/ToolchainView.svg`.
+
+**Expected**: Exactly one file exists at that path, it is at least 100 bytes, and it is well-formed
+XML with a root element named `svg`.
+
+**Requirement coverage**: `SpdxModel-OTS-SysML2Tools-Render`.
+
+### Requirements Coverage
 
 - **`SpdxModel-OTS-SysML2Tools-Lint`**: SysML2Tools_LintSelfTest
 - **`SpdxModel-OTS-SysML2Tools-Render`**: SysML2Tools_RenderSvgSelfTest,
   SysML2Tools_SoftwareStructureViewSvg, SysML2Tools_SpdxModelViewSvg, SysML2Tools_IOViewSvg,
-  SysML2Tools_TransformViewSvg
+  SysML2Tools_TransformViewSvg, SysML2Tools_ToolchainViewSvg
