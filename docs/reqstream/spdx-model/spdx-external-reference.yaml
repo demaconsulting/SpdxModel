@@ -14,6 +14,8 @@ sections:
               External references enable linking SPDX elements to external resources like package
               registries, vulnerability databases, and documentation. This enriches SBOMs with
               contextual information from authoritative sources.
+            children:
+              - SpdxModel-OTS-BclHashCode
             tests:
               - SpdxExternalReference_SameComparer_EqualAndUnequalInstances_ComparesCorrectly
               - SpdxExternalReference_DeepCopy_WithAllFields_CreatesEqualButDistinctInstance

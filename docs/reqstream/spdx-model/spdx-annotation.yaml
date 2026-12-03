@@ -14,6 +14,8 @@ sections:
               Annotations allow adding review and assessment information to SPDX elements. This supports
               compliance workflows where reviewers need to document their findings and decisions about
               software components.
+            children:
+              - SpdxModel-OTS-BclHashCode
             tests:
               - SpdxAnnotation_SameComparer_ComparesCorrectly
               - SpdxAnnotation_DeepCopy_CreatesEqualButDistinctInstance
