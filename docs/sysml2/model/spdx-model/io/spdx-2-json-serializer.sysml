@@ -12,4 +12,7 @@ package SpdxModel_Spdx2JsonSerializer {
             requirementFiles = ("docs/reqstream/spdx-model/io/spdx-2-json-serializer.yaml");
         }
     }
+
+    // Builds a JsonObject tree and writes it as indented JSON with System.Text.Json.
+    dependency Spdx2JsonSerializer to OtsDependencies::SystemTextJson;
 }

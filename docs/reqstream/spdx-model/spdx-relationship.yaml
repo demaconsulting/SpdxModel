@@ -13,6 +13,8 @@ sections:
             justification: |
               Relationships must be compared to support array merging and deduplication across
               SPDX documents.
+            children:
+              - SpdxModel-OTS-BclHashCode
             tests:
               - SpdxRelationship_SameComparer_MatchingRelationships_ReturnsTrue
               - SpdxRelationship_SameComparer_DifferentRelationships_ReturnsFalse

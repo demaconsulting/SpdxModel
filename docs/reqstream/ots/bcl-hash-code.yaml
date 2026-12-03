@@ -1,0 +1,29 @@
+---
+# Microsoft.Bcl.HashCode OTS Software Requirements
+#
+# Requirements for the Microsoft.Bcl.HashCode package that provides System.HashCode to the
+# netstandard2.0 build of the library. On net10.0 and later the type ships with .NET itself.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: Microsoft.Bcl.HashCode Requirements
+        requirements:
+          - id: SpdxModel-OTS-BclHashCode
+            title: Microsoft.Bcl.HashCode shall provide HashCode.Combine on netstandard2.0, returning equal hashes for equal inputs.
+            justification: |
+              The Same comparers of SpdxAnnotation, SpdxChecksum, SpdxExternalReference, SpdxPackage,
+              SpdxRelationship, and SpdxSnippet compute their hash codes with HashCode.Combine, which
+              netstandard2.0 lacks. The netstandard2.0 build ships with a NuGet dependency on
+              Microsoft.Bcl.HashCode, so the package is a runtime OTS item for consumers of that
+              build. The comparer tests assert that matching elements get the same hash code; the
+              net481 test target (Windows only) consumes the netstandard2.0 build and the package.
+            tags: [ots]
+            tests:
+              - SpdxAnnotation_SameComparer_ComparesCorrectly
+              - SpdxChecksum_SameComparer_SameOrDifferentValues_ReturnsCorrectEquality
+              - SpdxExternalReference_SameComparer_EqualAndUnequalInstances_ComparesCorrectly
+              - SpdxPackage_SameComparer_ComparesCorrectly
+              - SpdxRelationship_SameComparer_MatchingRelationships_ReturnsSameHashCode
+              - SpdxRelationship_SameElementsComparer_MatchingElements_ReturnsSameHashCode
+              - SpdxSnippet_SameComparer_SameFileAndByteRange_ReturnsEqual

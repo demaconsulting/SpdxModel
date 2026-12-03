@@ -8,7 +8,8 @@ system with IO and Transform subsystems.
 ## Purpose
 
 This document defines the design for each software item in SpdxModel — full architectural and
-detailed design for local items (systems, subsystems, and units). A reviewer should be able to
+detailed design for local items (systems, subsystems, and units), and integration and usage design for
+OTS items. A reviewer should be able to
 understand how each item satisfies its requirements without reading source code.
 
 ## Scope
@@ -16,6 +17,12 @@ understand how each item satisfies its requirements without reading source code.
 Local items:
 
 - **SpdxModel**: system, subsystem, and unit design.
+
+Runtime OTS items (integration and usage design): System.Text.Json and Microsoft.Bcl.HashCode.
+
+OTS tools (integration and usage design): ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
+Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
+VersionMark, WeasyPrint, xUnit, and YamlLint.
 
 Out of scope:
 
@@ -116,6 +123,13 @@ Each local software item has corresponding artifacts in parallel directory trees
 - Tests: `test/DemaConsulting.SpdxModel.Tests[/{SubsystemName}...]/{Item}Tests.cs`
 - Architecture model: `docs/sysml2/model/spdx-model.sysml`,
   `docs/sysml2/model/spdx-model[/{subsystem-name}...]/{item}.sysml`
+
+OTS items have parallel artifacts in (`{ots-name}` for runtime OTS items, `tools/{tool-name}` for OTS tools):
+
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml`, `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Design: `docs/design/ots.md`, `docs/design/ots/{ots-name}.md`, `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/{ots-name}.md`, `docs/verification/ots/tools/{tool-name}.md`
+- Architecture model: `docs/sysml2/model/ots.sysml` (runtime OTS), `docs/sysml2/model/tools.sysml` (OTS tools)
 
 Review-sets: defined in `.reviewmark.yaml`
 

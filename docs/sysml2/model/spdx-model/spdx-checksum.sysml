@@ -12,4 +12,7 @@ package SpdxModel_SpdxChecksum {
             requirementFiles = ("docs/reqstream/spdx-model/spdx-checksum.yaml");
         }
     }
+
+    // Its Same comparer computes hash codes with HashCode.Combine (Microsoft.Bcl.HashCode on netstandard2.0).
+    dependency SpdxChecksum to OtsDependencies::BclHashCode;
 }

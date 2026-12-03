@@ -27,3 +27,4 @@ sections:
               - SysML2Tools_SpdxModelViewSvg
               - SysML2Tools_IOViewSvg
               - SysML2Tools_TransformViewSvg
+              - SysML2Tools_ToolchainViewSvg

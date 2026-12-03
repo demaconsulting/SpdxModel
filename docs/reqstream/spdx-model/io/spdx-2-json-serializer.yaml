@@ -16,6 +16,8 @@ sections:
                   Serialization capability is fundamental for creating and exporting SPDX documents in JSON
                   format. This enables users to generate SBOMs programmatically and share them with other
                   systems and tools in the SPDX ecosystem.
+                children:
+                  - SpdxModel-OTS-SystemTextJson-Write
                 tests:
                   - Spdx2JsonSerializer_SerializeDocument_ValidInput_CorrectResults
                   - Spdx2JsonSerializer_Serialize_ValidInput_CorrectResults

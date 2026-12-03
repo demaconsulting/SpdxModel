@@ -69,8 +69,10 @@ reviews:
       - "docs/reqstream/spdx-model/platform-requirements.yaml"
       - "docs/design/introduction.md"
       - "docs/design/spdx-model/**/*.md"
+      - "docs/design/ots.md"
       - "docs/verification/introduction.md"
       - "docs/verification/spdx-model/**/*.md"
+      - "docs/verification/ots.md"
 
   - id: SpdxModel-AllRequirements
     title: Review that All SpdxModel Requirements are Complete
@@ -269,8 +271,136 @@ reviews:
       - "src/DemaConsulting.SpdxModel/SpdxSnippet.cs"
       - "test/DemaConsulting.SpdxModel.Tests/SpdxSnippetTests.cs"
 
+  # OTS Items
+  - id: OTS-SystemTextJson
+    title: Review of System.Text.Json OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/system-text-json.yaml"
+      - "docs/design/ots/system-text-json.md"
+      - "docs/verification/ots/system-text-json.md"
+
+  - id: OTS-BclHashCode
+    title: Review of Microsoft.Bcl.HashCode OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/bcl-hash-code.yaml"
+      - "docs/design/ots/bcl-hash-code.md"
+      - "docs/verification/ots/bcl-hash-code.md"
+
+  - id: OTS-ApiMark
+    title: Review of ApiMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/apimark.yaml"
+      - "docs/design/ots/tools/apimark.md"
+      - "docs/verification/ots/tools/apimark.md"
+
+  - id: OTS-BuildMark
+    title: Review of BuildMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/buildmark.yaml"
+      - "docs/design/ots/tools/buildmark.md"
+      - "docs/verification/ots/tools/buildmark.md"
+
+  - id: OTS-CanvasNet
+    title: Review of CanvasNet OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/canvasnet.yaml"
+      - "docs/design/ots/tools/canvasnet.md"
+      - "docs/verification/ots/tools/canvasnet.md"
+
+  - id: OTS-FileAssert
+    title: Review of FileAssert OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/fileassert.yaml"
+      - "docs/design/ots/tools/fileassert.md"
+      - "docs/verification/ots/tools/fileassert.md"
+
+  - id: OTS-LintMark
+    title: Review of LintMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/lintmark.yaml"
+      - "docs/design/ots/tools/lintmark.md"
+      - "docs/verification/ots/tools/lintmark.md"
+
+  - id: OTS-Pandoc
+    title: Review of Pandoc OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/pandoc.yaml"
+      - "docs/design/ots/tools/pandoc.md"
+      - "docs/verification/ots/tools/pandoc.md"
+
+  - id: OTS-ReqStream
+    title: Review of ReqStream OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/reqstream.yaml"
+      - "docs/design/ots/tools/reqstream.md"
+      - "docs/verification/ots/tools/reqstream.md"
+
+  - id: OTS-ReviewMark
+    title: Review of ReviewMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/reviewmark.yaml"
+      - "docs/design/ots/tools/reviewmark.md"
+      - "docs/verification/ots/tools/reviewmark.md"
+
+  - id: OTS-SarifMark
+    title: Review of SarifMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/sarifmark.yaml"
+      - "docs/design/ots/tools/sarifmark.md"
+      - "docs/verification/ots/tools/sarifmark.md"
+
+  - id: OTS-SonarMark
+    title: Review of SonarMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/sonarmark.yaml"
+      - "docs/design/ots/tools/sonarmark.md"
+      - "docs/verification/ots/tools/sonarmark.md"
+
+  - id: OTS-SonarScanner
+    title: Review of SonarScanner OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/sonarscanner.yaml"
+      - "docs/design/ots/tools/sonarscanner.md"
+      - "docs/verification/ots/tools/sonarscanner.md"
+
   - id: OTS-SysML2Tools
     title: Review that SysML2Tools Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/sysml2tools.yaml"
-      - "docs/verification/ots/sysml2tools.md"
+      - "docs/reqstream/ots/tools/sysml2tools.yaml"
+      - "docs/design/ots/tools/sysml2tools.md"
+      - "docs/verification/ots/tools/sysml2tools.md"
+
+  - id: OTS-TextLint
+    title: Review of TextLint OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/textlint.yaml"
+      - "docs/design/ots/tools/textlint.md"
+      - "docs/verification/ots/tools/textlint.md"
+
+  - id: OTS-VersionMark
+    title: Review of VersionMark OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/versionmark.yaml"
+      - "docs/design/ots/tools/versionmark.md"
+      - "docs/verification/ots/tools/versionmark.md"
+
+  - id: OTS-WeasyPrint
+    title: Review of WeasyPrint OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/weasyprint.yaml"
+      - "docs/design/ots/tools/weasyprint.md"
+      - "docs/verification/ots/tools/weasyprint.md"
+
+  - id: OTS-xUnit
+    title: Review of xUnit OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/xunit.yaml"
+      - "docs/design/ots/tools/xunit.md"
+      - "docs/verification/ots/tools/xunit.md"
+
+  - id: OTS-YamlLint
+    title: Review of YamlLint OTS verification evidence
+    paths:
+      - "docs/reqstream/ots/tools/yamllint.yaml"
+      - "docs/design/ots/tools/yamllint.md"
+      - "docs/verification/ots/tools/yamllint.md"

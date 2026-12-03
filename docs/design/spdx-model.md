@@ -107,6 +107,11 @@ flowchart TD
 
 - **System.Text.Json**: used by the IO subsystem for JSON DOM parsing and serialization;
   available in-box on the `net10.0` and `net11.0` targets and via NuGet for .NET Standard 2.0.
+- **Microsoft.Bcl.HashCode**: provides `HashCode.Combine` to the equality comparers of the data
+  model on .NET Standard 2.0; the `net10.0` and `net11.0` targets use the in-box type.
+
+Both are runtime OTS items (see the OTS Integration Design chapter). The tools that build, test,
+and document the library are OTS tools of the Toolchain and are not dependencies of the system.
 
 ## Risk Control Measures
 

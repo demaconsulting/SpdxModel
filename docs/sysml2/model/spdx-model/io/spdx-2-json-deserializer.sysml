@@ -12,4 +12,7 @@ package SpdxModel_Spdx2JsonDeserializer {
             requirementFiles = ("docs/reqstream/spdx-model/io/spdx-2-json-deserializer.yaml");
         }
     }
+
+    // Parses SPDX JSON text into a JsonNode tree with System.Text.Json.
+    dependency Spdx2JsonDeserializer to OtsDependencies::SystemTextJson;
 }
