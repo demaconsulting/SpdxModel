@@ -9,209 +9,137 @@
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=demaconsulting_SpdxModel&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=demaconsulting_SpdxModel)
 [![NuGet](https://img.shields.io/nuget/v/DemaConsulting.SpdxModel.svg)](https://www.nuget.org/packages/DemaConsulting.SpdxModel/)
 
-A modern C# library for working with SPDX (Software Package Data Exchange) documents. This library provides a
-comprehensive in-memory model for reading, manipulating, and writing SPDX Software Bill of Materials (SBOM) files.
+<!-- IMPORTANT: All links in this file must be absolute URLs.
+     This file is distributed in packages and relative links will not resolve. -->
+
+DEMA Consulting library for working with SPDX (Software Package Data Exchange) documents: read, build, change,
+check, and write SPDX Software Bill of Materials (SBOM) files as a typed .NET object model.
 
 ![Architecture: an application using the SpdxModel data model, the IO subsystem and the Transform subsystem][architecture]
 
 ## Features
 
-- 🚀 **Full SPDX 2.2 and 2.3 Support** - Complete implementation of SPDX specifications
-- 📦 **In-Memory Model** - Efficient object model for SPDX documents
-- 🔄 **JSON Serialization** - Read and write SPDX documents in JSON format
-- 🎯 **Type-Safe** - Strongly-typed C# API with nullable reference types
-- 🔍 **Transform Support** - Built-in utilities for manipulating SPDX relationships
-- 🔁 **Deep Copy Support** - Deep copy any SPDX element or entire documents
-- ⚖️ **Comparison Utilities** - Compare and check equality of SPDX elements
-- ✅ **Validation Support** - Validate SPDX documents and elements against the specification
-- ⚡ **Multi-Target** - Supports .NET Standard 2.0, .NET 10, and .NET 11; older runtimes use the .NET Standard 2.0 build
-- 🖥️ **Multi-Platform** - Builds and runs on Windows, Linux, and macOS
-- 🧪 **Well-Tested** - Comprehensive test suite with high code coverage
-- 📚 **Well-Documented** - XML documentation for all public APIs
-- 🔒 **Continuous Compliance** - Compliance evidence generated automatically on every CI run, following
-  the [Continuous Compliance](https://github.com/demaconsulting/ContinuousCompliance) methodology
+- 🔄 **JSON Round-Trip**: Reads SPDX 2.2 and 2.3 JSON and writes JSON that follows the SPDX 2.3 schema
+- 🧱 **Typed Object Model**: Typed classes for SPDX documents, packages, files, snippets, and relationships
+- 🔗 **Relationship Helpers**: Adds relationships without duplicates, optionally replacing existing ones
+- 🌳 **Document Queries**: Finds the root packages and looks up any element by its SPDX identifier
+- ✅ **Validation**: Checks documents against SPDX rules and, optionally, the NTIA minimum elements
+- 🧬 **Deep Copy**: Clones any element or a whole document
+- ⚖️ **Comparison**: `Same` comparers match equivalent elements, such as packages by name and version
+- 🧩 **Merge**: `Enhance` merges arrays: fills in missing fields of matching elements, appends the rest
+- 💬 **IntelliSense Docs**: XML documentation for every public member ships in the package
+- 🏛️ **Broad Compatibility**: Works in .NET Framework and modern .NET applications
+- 🖥️ **Cross-Platform**: Runs on Windows, Linux, and macOS
+- 📖 **API Reference Included**: Markdown API reference ships in the package's `api/` folder
+- 🛡️ **Continuous Compliance**: CI generates evidence using [Continuous Compliance][link-continuous-compliance]
 
 ## Installation
 
-Install the package via NuGet:
+Targets .NET Standard 2.0 and .NET 10 or later; tested on .NET Framework 4.8.1 and .NET 10 or later.
+Install the library using the .NET CLI:
 
 ```bash
 dotnet add package DemaConsulting.SpdxModel
 ```
 
-Or via the Package Manager Console:
-
-```powershell
-Install-Package DemaConsulting.SpdxModel
-```
-
-## Quick Start
-
-### Reading an SPDX Document
+## Getting Started
 
 ```csharp
 using DemaConsulting.SpdxModel;
 using DemaConsulting.SpdxModel.IO;
-
-// Read SPDX document from JSON
-var json = File.ReadAllText("sbom.spdx.json");
-var document = Spdx2JsonDeserializer.Deserialize(json);
-
-// Access document properties
-Console.WriteLine($"Document: {document.Name}");
-Console.WriteLine($"Version: {document.Version}");
-Console.WriteLine($"Packages: {document.Packages.Length}");
-```
-
-### Creating an SPDX Document
-
-```csharp
-using DemaConsulting.SpdxModel;
-using DemaConsulting.SpdxModel.IO;
-
-// Create a new SPDX document
-var document = new SpdxDocument
-{
-    Id = "SPDXRef-DOCUMENT",
-    Name = "My Software",
-    Version = "SPDX-2.3",
-    DataLicense = "CC0-1.0",
-    DocumentNamespace = "https://example.com/my-software",
-    CreationInformation = new SpdxCreationInformation
-    {
-        Created = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
-        Creators = ["Tool: MyTool-1.0"]
-    },
-    Packages =
-    [
-        new SpdxPackage
-        {
-            Id = "SPDXRef-Package",
-            Name = "MyPackage",
-            Version = "1.0.0",
-            DownloadLocation = "https://example.com/package",
-            FilesAnalyzed = false,
-            LicenseConcluded = "MIT",
-            LicenseDeclared = "MIT",
-            CopyrightText = "Copyright (c) 2024 Example Corp"
-        }
-    ]
-};
-
-// Serialize to JSON
-var json = Spdx2JsonSerializer.Serialize(document);
-File.WriteAllText("output.spdx.json", json);
-```
-
-### Working with Relationships
-
-```csharp
-using DemaConsulting.SpdxModel;
 using DemaConsulting.SpdxModel.Transform;
 
-// Add relationships to a document
-var relationship = new SpdxRelationship
+// Read an SPDX JSON document and list the packages it describes
+var document = Spdx2JsonDeserializer.Deserialize(File.ReadAllText("sbom.spdx.json"));
+Console.WriteLine($"{document.Name}: {document.Packages.Length} packages");
+foreach (var root in document.GetRootPackages())
+    Console.WriteLine($"Root package: {root.Name} {root.Version}");
+
+// Add a package, and a relationship saying the document describes it
+var package = new SpdxPackage
+{
+    Id = "SPDXRef-MyPackage",
+    Name = "MyPackage",
+    Version = "1.0.0",
+    DownloadLocation = "https://example.com/package",
+    ConcludedLicense = "MIT",
+    DeclaredLicense = "MIT",
+    CopyrightText = "Copyright (c) Example Corp"
+};
+document.Packages = [.. document.Packages, package];
+SpdxRelationships.Add(document, new SpdxRelationship
 {
     Id = "SPDXRef-DOCUMENT",
     RelationshipType = SpdxRelationshipType.Describes,
-    RelatedSpdxElement = "SPDXRef-Package"
-};
+    RelatedSpdxElement = package.Id
+});
 
-SpdxRelationships.Add(document, relationship);
-
-// Get root packages from a document
-var rootPackages = document.GetRootPackages();
+// Check the document (including the NTIA minimum elements) and write it out
+var issues = new List<string>();
+document.Validate(issues, ntia: true);
+issues.ForEach(Console.WriteLine);
+File.WriteAllText("output.spdx.json", Spdx2JsonSerializer.Serialize(document));
 ```
 
-## API Documentation
+## API Reference
 
-Detailed API documentation for all public types and members is distributed in the `api/` folder
-of the NuGet package.
+The NuGet package includes a Markdown API reference, generated by [ApiMark][link-apimark] from the XML
+documentation comments. It is in the `api/` folder at the root of the package: start at `api/api.md` (the
+index), open a namespace page for an overview and a usage example, then follow the links to the type and
+member pages you need. After a restore, the files are in the NuGet global-packages folder, for example
+`~/.nuget/packages/demaconsulting.spdxmodel/<version>/api/api.md` (run
+`dotnet nuget locals global-packages --list` to find the folder), so an IDE or a coding agent can read them
+without network access.
+
+## Learn More
+
+The [User Guide][link-guide] covers everything else:
+
+- [Prerequisites and installation options][link-guide-install]
+- [Core concepts: SPDX elements, identifiers, and document namespaces][link-guide-concepts]
+- [Working with documents, packages, files, and relationships][link-guide-packages]
+- [License references, annotations, snippets, deep copy, comparison, and validation][link-guide-advanced]
+- [Best practices][link-guide-practices]
+- [Troubleshooting, support, and related projects][link-guide-troubleshooting]
 
 ## Documentation
 
-- [Contributing Guide][contributing] - How to contribute to the project
-- [Code of Conduct][code-of-conduct] - Community guidelines
-- [Security Policy][security] - Security vulnerability reporting
-- [AGENTS.md][agents] - Instructions for AI coding agents
+Generated documentation includes:
 
-## Requirements
-
-- .NET Standard 2.0, .NET 10.0, or .NET 11.0 (older runtimes, such as .NET Framework and
-  .NET 8/9, use the .NET Standard 2.0 build)
-- C# 12 or later
-
-## Development
-
-### Building from Source
-
-```bash
-# Clone the repository
-git clone https://github.com/demaconsulting/SpdxModel.git
-cd SpdxModel
-
-# Restore tools
-dotnet tool restore
-
-# Build
-dotnet build
-
-# Run tests
-dotnet test
-```
-
-The project scripts wrap the same steps. Each requires an explicit scope; with no arguments it prints its usage
-and exits 1. Run `pwsh ./build.ps1 -Help` (likewise `lint.ps1` and `fix.ps1`) for the switches:
-
-```pwsh
-pwsh ./build.ps1 -All       # full build and all tests
-pwsh ./build.ps1 -Changed   # only what your changes affect, while iterating
-pwsh ./build.ps1 -Project SpdxModel   # or name a project (SpdxModel or Tests)
-pwsh ./lint.ps1 -All        # all lint checks (what CI runs)
-pwsh ./fix.ps1 -Changed     # auto-fix the changed file types
-```
-
-### Running Tests with Coverage
-
-```bash
-dotnet test --collect:"XPlat Code Coverage;Format=opencover"
-```
+- **Build Notes**: Release information and changes
+- **User Guide**: Comprehensive usage documentation
+- **Code Quality Report**: CodeQL and SonarCloud analysis results
+- **Requirements**: Functional and non-functional requirements
+- **Requirements Justifications**: Detailed requirement rationale
+- **Trace Matrix**: Requirements to test traceability
 
 ## Contributing
 
-We welcome contributions! Please see our [Contributing Guide][contributing] for details on:
-
-- Setting up your development environment
-- Coding standards and guidelines
-- Submitting pull requests
-- Reporting bugs and requesting features
+Contributions are welcome. See [CONTRIBUTING.md][link-contributing] for development setup, building from source,
+coding standards, and the pull request process. Please follow the [Code of Conduct][link-code-of-conduct] and
+report vulnerabilities as described in the [Security Policy][link-security].
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE][license] file for details.
+Copyright (c) DEMA Consulting. Licensed under the MIT License. See [LICENSE][link-license] for details.
 
-## Support
+By contributing to this project, you agree that your contributions will be licensed under the MIT License.
 
-- 📫 **Issues**: [GitHub Issues](https://github.com/demaconsulting/SpdxModel/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/demaconsulting/SpdxModel/discussions)
-
-## Related Projects
-
-- [SPDX Specification](https://spdx.dev/) - Official SPDX specification
-- [spdx-tool](https://github.com/demaconsulting/spdx-tool) - Command-line tool for working with SPDX documents
-
-## Acknowledgments
-
-This project follows the [SPDX specification](https://spdx.dev/) maintained by the Linux Foundation.
-
----
-
-Made with ❤️ by [DEMA Consulting](https://github.com/demaconsulting)
-
-[contributing]: https://github.com/demaconsulting/SpdxModel/blob/main/CONTRIBUTING.md
-[code-of-conduct]: https://github.com/demaconsulting/SpdxModel/blob/main/CODE_OF_CONDUCT.md
-[security]: https://github.com/demaconsulting/SpdxModel/blob/main/SECURITY.md
-[agents]: https://github.com/demaconsulting/SpdxModel/blob/main/AGENTS.md
-[license]: https://github.com/demaconsulting/SpdxModel/blob/main/LICENSE
-[architecture]: https://raw.githubusercontent.com/demaconsulting/SpdxModel/main/docs/images/architecture.png
+<!-- Image References -->
 [hero]: https://raw.githubusercontent.com/demaconsulting/SpdxModel/main/docs/images/hero.png
+[architecture]: https://raw.githubusercontent.com/demaconsulting/SpdxModel/main/docs/images/architecture.png
+
+<!-- Link References -->
+[link-continuous-compliance]: https://github.com/demaconsulting/ContinuousCompliance
+[link-apimark]: https://github.com/demaconsulting/ApiMark
+[link-contributing]: https://github.com/demaconsulting/SpdxModel/blob/main/CONTRIBUTING.md
+[link-code-of-conduct]: https://github.com/demaconsulting/SpdxModel/blob/main/CODE_OF_CONDUCT.md
+[link-security]: https://github.com/demaconsulting/SpdxModel/blob/main/SECURITY.md
+[link-license]: https://github.com/demaconsulting/SpdxModel/blob/main/LICENSE
+[link-guide]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/introduction.md
+[link-guide-install]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/installation.md
+[link-guide-concepts]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/usage.md#core-concepts
+[link-guide-packages]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/usage.md#working-with-documents
+[link-guide-advanced]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/usage.md#advanced-usage
+[link-guide-practices]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/usage.md#best-practices
+[link-guide-troubleshooting]: https://github.com/demaconsulting/SpdxModel/blob/main/docs/user_guide/troubleshooting.md
