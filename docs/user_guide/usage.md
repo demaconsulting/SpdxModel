@@ -52,8 +52,8 @@ var document = new SpdxDocument
             Version = "1.0.0",
             DownloadLocation = "https://example.com/package",
             FilesAnalyzed = false,
-            LicenseConcluded = "MIT",
-            LicenseDeclared = "MIT",
+            ConcludedLicense = "MIT",
+            DeclaredLicense = "MIT",
             CopyrightText = "Copyright (c) 2024 Example Corp"
         }
     ]
@@ -178,8 +178,8 @@ var package = new SpdxPackage
     Version = "1.0.0",
 
     // License information
-    LicenseConcluded = "MIT",
-    LicenseDeclared = "MIT",
+    ConcludedLicense = "MIT",
+    DeclaredLicense = "MIT",
     LicenseComments = "This package is licensed under MIT",
 
     // Copyright information
@@ -290,7 +290,7 @@ var file = new SpdxFile
     ],
 
     // License information
-    LicenseConcluded = "MIT",
+    ConcludedLicense = "MIT",
     LicenseInfoInFiles = ["MIT"],
     CopyrightText = "Copyright (c) 2024 Example Corp",
 
@@ -391,7 +391,7 @@ var package = new SpdxPackage
 {
     Id = "SPDXRef-Package",
     Name = "MyPackage",
-    LicenseConcluded = "LicenseRef-CustomLicense"
+    ConcludedLicense = "LicenseRef-CustomLicense"
 };
 ```
 
@@ -423,7 +423,7 @@ var snippet = new SpdxSnippet
     Name = "Authentication Function",
     SnippetLineStart = 100,
     SnippetLineEnd = 150,
-    LicenseConcluded = "MIT"
+    ConcludedLicense = "MIT"
 };
 
 document.Snippets = [snippet];
@@ -516,8 +516,8 @@ Always specify both concluded and declared licenses:
 ```csharp
 var package = new SpdxPackage
 {
-    LicenseConcluded = "MIT",  // What you determined after analysis
-    LicenseDeclared = "MIT"    // What the package itself declares
+    ConcludedLicense = "MIT",  // What you determined after analysis
+    DeclaredLicense = "MIT"    // What the package itself declares
 };
 ```
 

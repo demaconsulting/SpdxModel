@@ -5,8 +5,8 @@ This guide describes how to install, configure, and use SpdxModel.
 ## Purpose
 
 SpdxModel is a modern C# library for working with SPDX (Software Package Data Exchange) documents.
-SPDX is an open standard for communicating software bill of materials (SBOM) information, including
-components, licenses, copyrights, and security references.
+SPDX is an open standard, maintained by the Linux Foundation, for communicating software bill of materials
+(SBOM) information, including components, licenses, copyrights, and security references.
 
 The library provides a comprehensive in-memory model for reading, manipulating, and writing SPDX SBOM
 files in JSON format, with full support for SPDX 2.2 and 2.3 specifications. It targets .NET Standard
