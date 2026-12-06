@@ -61,6 +61,7 @@ var package = new SpdxPackage
     Id = "SPDXRef-MyPackage",
     Name = "MyPackage",
     Version = "1.0.0",
+    Supplier = "Organization: Example Corp",
     DownloadLocation = "https://example.com/package",
     ConcludedLicense = "MIT",
     DeclaredLicense = "MIT",
