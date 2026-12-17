@@ -19,7 +19,8 @@ contains the expected document text. These checks run before ReqStream consumes 
 
 **Scenario**: WeasyPrint renders the Build Notes HTML to PDF.
 
-**Expected**: The PDF exists, has pages, and contains the expected text.
+**Expected**: The PDF exists, has pages, and contains the expected text, including the SBOM section
+("Dependency Report" and a shipped component).
 
 #### WeasyPrint_CodeQualityPdf
 

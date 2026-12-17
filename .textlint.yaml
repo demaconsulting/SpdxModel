@@ -48,6 +48,8 @@ words:
   - acmecorp
   - acmenator
   - Alsos
+  - Cropp
+  - cyclonedx
   - Cyper
   - DEMA
   - demaconsulting
@@ -58,8 +60,11 @@ words:
   - nestings
   - netstandard
   - NOASSERTION
+  - nullglob
   - Protecode
   - Sarif
+  - sbommark
+  - sboms
   - Setext
   - shopt
   - snupkg

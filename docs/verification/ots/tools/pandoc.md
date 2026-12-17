@@ -19,7 +19,8 @@ contains the expected document content. These checks run before ReqStream consum
 
 **Scenario**: Pandoc converts the Build Notes document to HTML.
 
-**Expected**: The HTML exists, has a title, and contains the expected content.
+**Expected**: The HTML exists, has a title, and contains the expected content, including the SBOM section
+("Dependency Report" and a shipped component).
 
 #### Pandoc_CodeQualityHtml
 

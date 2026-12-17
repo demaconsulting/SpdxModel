@@ -19,8 +19,8 @@ The following items are in scope for this document:
 - All software unit verifications within the SpdxModel system
 - Runtime OTS item verification: System.Text.Json and Microsoft.Bcl.HashCode
 - OTS tool verification: ApiMark, BuildMark, CanvasNet, FileAssert, LintMark, Pandoc, ReqStream,
-  ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint,
-  xUnit, and YamlLint
+  ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark,
+  WeasyPrint, xUnit, and YamlLint
 
 The following items are out of scope:
 
