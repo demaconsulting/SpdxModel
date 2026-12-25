@@ -12,8 +12,8 @@ build-notes document included in the release artifacts.
 
 The CI build-docs job runs `dotnet buildmark --validate --results artifacts/buildmark-self-validation.trx`,
 which exercises the built-in self-validation suite and records the results for ReqStream. The same job then
-generates `docs/build_notes/generated/build_notes.md`, which Pandoc and WeasyPrint compile into the Build
-Notes document checked by FileAssert (`WeasyPrint_BuildNotesPdf`).
+generates `docs/build_notes/generated/build_notes.md`, which PrintMark compiles into the Build
+Notes document checked by FileAssert (`PrintMark_BuildNotesPdf`).
 
 ### Test Scenarios
 

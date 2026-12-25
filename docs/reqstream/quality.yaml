@@ -56,20 +56,17 @@ sections:
           - SpdxModel-OTS-SonarScanner-Analysis
 
       - id: SpdxModel-Quality-DocumentationTooling
-        title: The repository shall rely on Pandoc, WeasyPrint, CanvasNet, and ApiMark to produce its documentation.
+        title: The repository shall rely on PrintMark, CanvasNet, and ApiMark to produce its documentation.
         tags: [quality]
         justification: |
-          The documentation build pipeline depends on Pandoc converting Markdown
-          documents to HTML, on CanvasNet rendering their diagrams and the README hero image,
-          and on WeasyPrint converting HTML documents to PDF. The NuGet package depends on
-          ApiMark generating its API documentation.
+          The documentation build pipeline depends on PrintMark compiling Markdown
+          documents to PDF and drawing their diagrams, and on CanvasNet rendering the README hero
+          image. The NuGet package depends on ApiMark generating its API documentation.
           This grouping requirement links those OTS requirements to the quality
           root so they participate in orphan detection without being falsely
           reported as disconnected from SpdxModel functionality.
         children:
-          - SpdxModel-OTS-Pandoc
-          - SpdxModel-OTS-WeasyPrint
-          - SpdxModel-OTS-CanvasNet-PandocFilter
+          - SpdxModel-OTS-PrintMark
           - SpdxModel-OTS-CanvasNet-Render
           - SpdxModel-OTS-ApiMark
 

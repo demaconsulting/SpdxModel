@@ -61,6 +61,8 @@ words:
   - netstandard
   - NOASSERTION
   - nullglob
+  - pdfa
+  - printmark
   - Protecode
   - Sarif
   - sbommark
@@ -77,7 +79,9 @@ words:
   - subclassing
   - thirdparty
   - unidirectionality
+  - newpage
   - venv
+  - Visio
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code

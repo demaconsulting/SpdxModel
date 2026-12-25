@@ -7,12 +7,12 @@ sections:
       - title: SpdxElement Requirements
         requirements:
           - id: SpdxModel-Data-Element
-            title: Every SPDX element shall carry a unique identifier in the form SPDXRef-<name>.
+            title: Every SPDX element shall carry a unique identifier in the form `SPDXRef-<name>`.
             tags:
               - data-model
             justification: |
               Every SPDX element (document, package, file, snippet) must carry a unique SPDX
-              identifier in the form SPDXRef-<name>. Consistent identity handling across the
+              identifier in the form `SPDXRef-<name>`. Consistent identity handling across the
               entire object model enables element lookup and traversal.
             tests:
               - SpdxElement_Id_ValidFormat_PassesValidation

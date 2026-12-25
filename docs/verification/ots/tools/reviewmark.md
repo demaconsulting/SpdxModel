@@ -12,7 +12,7 @@ and review report.
 
 The CI build-docs job runs `dotnet reviewmark --validate --results artifacts/reviewmark-self-validation.trx`,
 which exercises the built-in self-validation suite and records the results for ReqStream. The same job then
-generates the plan and report, which FileAssert checks after Pandoc and WeasyPrint compile them.
+generates the plan and report, which FileAssert checks after PrintMark compiles them.
 
 ### Test Scenarios
 
