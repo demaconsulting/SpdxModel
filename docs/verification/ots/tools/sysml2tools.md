@@ -23,7 +23,7 @@ SpdxModel model and fails the build on any syntax or reference error. The build-
 `docs/design/generated/`. FileAssert then directly asserts that each declared view's SVG file
 exists, is not trivially small, and is well-formed XML with an `<svg>` root element
 (`SysML2Tools_SoftwareStructureViewSvg`, `SysML2Tools_SpdxModelViewSvg`,
-`SysML2Tools_IOViewSvg`, `SysML2Tools_TransformViewSvg`, `SysML2Tools_ToolchainViewSvg`), before Pandoc compiles
+`SysML2Tools_IOViewSvg`, `SysML2Tools_TransformViewSvg`, `SysML2Tools_ToolchainViewSvg`), before PrintMark compiles
 `docs/design/*.md`, which embed those SVG files by filename. A CI build failure at any of these
 steps is evidence that SysML2Tools did not produce the required model validation or diagrams
 against the real model.

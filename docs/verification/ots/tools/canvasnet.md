@@ -4,50 +4,40 @@ This document provides the verification evidence for the `CanvasNet` OTS softwar
 
 ### Required Functionality
 
-DemaConsulting.CanvasNet.Tool renders the diagram blocks of the Markdown documents through its Pandoc filter,
-renders the hero image to PNG, and compares two images.
+The CanvasNet tool renders the README hero image from its SVG source and compares images, which
+`docs/images/render-hero.ps1` uses to draw the hero image and to check that the committed image is current.
 
 ### Verification Approach
 
-CanvasNet is verified by its self-validation. The CI build-docs job runs
-`dotnet canvasnet --validate --results artifacts/canvasnet-self-validation.trx` before the first document is
-compiled, which exercises the built-in test suite and records the results for ReqStream. Every Pandoc step of
-the job then runs the CanvasNet filter, and FileAssert checks each generated document.
+The CI build-docs job (Windows) runs `dotnet canvasnet --validate --results artifacts/canvasnet-self-validation.trx`
+before the first document is compiled, exercising the tool's built-in self-validation suite and recording the
+results for ReqStream. The job then runs `pwsh docs/images/render-hero.ps1 -Check`, which uses the render and
+compare features on the real hero image: it draws `docs/images/hero.svg` again and compares it with the committed
+`hero.png`, failing the build when they differ. A passing job is evidence that both features work against the
+repository's own drawing.
 
 ### Test Scenarios
 
-#### CanvasNetTool_PandocFilter
-
-**Scenario**: CanvasNet runs as a Pandoc filter on a document with diagram blocks.
-
-**Expected**: The diagram blocks are rendered into the document.
-
-#### CanvasNetTool_RenderMermaid
-
-**Scenario**: CanvasNet renders a Mermaid diagram.
-
-**Expected**: The diagram is drawn without error.
-
 #### CanvasNetTool_RenderSvg
 
-**Scenario**: CanvasNet renders a drawing to SVG.
+**Scenario**: Self-validation renders a drawing to SVG.
 
 **Expected**: A well-formed SVG is written.
 
+**Requirement coverage**: `SpdxModel-OTS-CanvasNet-Render`.
+
 #### CanvasNetTool_RenderPng
 
-**Scenario**: CanvasNet renders an SVG drawing to PNG.
+**Scenario**: Self-validation renders a drawing to PNG.
 
 **Expected**: A PNG of the requested size is written.
 
+**Requirement coverage**: `SpdxModel-OTS-CanvasNet-Render`.
+
 #### CanvasNetTool_Compare
 
-**Scenario**: CanvasNet compares two images against thresholds.
+**Scenario**: Self-validation compares two images against thresholds.
 
 **Expected**: The comparison result honors the thresholds.
 
-### Requirements Coverage
-
-- **`SpdxModel-OTS-CanvasNet-PandocFilter`**: CanvasNetTool_PandocFilter, CanvasNetTool_RenderMermaid,
-  CanvasNetTool_RenderSvg
-- **`SpdxModel-OTS-CanvasNet-Render`**: CanvasNetTool_RenderPng, CanvasNetTool_Compare
+**Requirement coverage**: `SpdxModel-OTS-CanvasNet-Render`.

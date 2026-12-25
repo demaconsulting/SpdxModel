@@ -7,13 +7,13 @@ Requirements for this OTS item are defined in `docs/reqstream/ots/tools/fileasse
 
 DemaConsulting.FileAssert validates the files produced by the build against the acceptance criteria of
 `.fileassert.yaml`: the NuGet package, the SonarScanner report-task file, the rendered diagrams, and every
-generated HTML and PDF document.
+generated PDF document.
 
 ### Verification Approach
 
 The CI build-docs job runs `dotnet fileassert --validate --results artifacts/fileassert-self-validation.trx`
 after the documents are generated, which exercises the built-in self-validation suite and records the results
-for ReqStream. The FileAssert checks of the other OTS items (Pandoc, WeasyPrint, SysML2Tools, ApiMark,
+for ReqStream. The FileAssert checks of the other OTS items (PrintMark, SysML2Tools, ApiMark,
 SonarScanner) also show that the tool runs and reports its results.
 
 ### Test Scenarios

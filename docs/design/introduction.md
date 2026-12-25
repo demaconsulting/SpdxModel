@@ -21,8 +21,8 @@ Local items:
 Runtime OTS items (integration and usage design): System.Text.Json and Microsoft.Bcl.HashCode.
 
 OTS tools (integration and usage design): ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
-Pandoc, ReqStream, ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools,
-TextLint, VersionMark, WeasyPrint, xUnit, and YamlLint.
+PrintMark, ReqStream, ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools,
+TextLint, VersionMark, xUnit, and YamlLint.
 
 Out of scope:
 
