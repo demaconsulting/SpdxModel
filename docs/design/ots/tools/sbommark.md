@@ -33,7 +33,10 @@ records the upstream source repository and a description of the package. The lib
 multi-targeted, so the package ships one assembly per target framework, and every shipped file is
 recorded under the component that brought it. The `netstandard2.0` build depends on System.Text.Json and
 Microsoft.Bcl.HashCode, so the SBOMs also list those packages and their transitive dependencies; the project
-records the reviewed concluded licenses (`SbomMarkConclude`) of the packages whose review is complete. The
+records the reviewed concluded licenses (`SbomMarkConclude`) of the packages whose review is complete. Each item
+names the license that the package declared when it was reviewed (`Declared`) and no version, so it covers every
+resolved version and a routine update needs no edit; a package that stops declaring that license raises `SBM3049`,
+which forces a new review. The
 project references no sibling projects, so it needs neither bundled assets nor a list of published projects.
 
 The `sbommark` command is also consumed as a dotnet tool restored from the tool manifest. The CI
