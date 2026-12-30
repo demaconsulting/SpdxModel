@@ -61,30 +61,30 @@
        others are the netstandard2.0 dependencies (System.Text.Json and Microsoft.Bcl.HashCode, with their
        transitive packages). System.Text.Encodings.Web is concluded below (owner decision of 2026-12-17). -->
   <ItemGroup Label="Reviewed license conclusions (agent-reviewed 2026-12-16)">
-    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Polyfill" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
-    <SbomMarkConclude Include="Microsoft.Bcl.HashCode" Version="[6.0.0, 7.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Bcl.HashCode" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Buffers" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Buffers" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Memory" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Memory" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Numerics.Vectors" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Numerics.Vectors" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Runtime.CompilerServices.Unsafe" Version="[6.0.0, 7.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Runtime.CompilerServices.Unsafe" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Threading.Tasks.Extensions" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Threading.Tasks.Extensions" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE (MIT) at package commit reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Microsoft.Bcl.AsyncInterfaces" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Bcl.AsyncInterfaces" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.IO.Pipelines" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.IO.Pipelines" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Text.Json" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Text.Json" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
   </ItemGroup>
 
   <ItemGroup Label="Reviewed license conclusions (decided 2026-12-17)">
-    <SbomMarkConclude Include="System.Text.Encodings.Web" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Text.Encodings.Web" Declared="MIT"
                       License="MIT AND Unicode-3.0" Reason="nuspec MIT; Unicode-3.0 data bitmap in dll; decided 2026-12-17 under owner AND policy" />
   </ItemGroup>
 
